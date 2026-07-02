@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="i have a question for you..." />
+<meta property="og:description" content="Click to open the message 🌸" />
+<meta property="og:image" content="https://yourwebsite.com/image.jpg" />
+<meta property="og:type" content="website" />
+    <title>Will you go out with me?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe4e1; /* Soft pink background */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #d14770;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #a3a3a3;
+            color: white;
+            position: absolute; /* Needed for the floating effect */
+        }
+
+        .form-input {
+            padding: 12px; 
+            margin-bottom: 15px; 
+            width: 85%; 
+            border-radius: 8px; 
+            border: 1px solid #ddd;
+            font-size: 16px;
+            font-family: inherit;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon">🤠 
+        <h1 id="question">Will you go on a date with me? 🌸</h1>
+        <div class="btn-container">
+            <button id="yesBtn" onclick="acceptProposal()">YES ♥</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">no...</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function acceptProposal() {
+            document.querySelector('.card').innerHTML = `
+                <div class="icon">🥳</div>
+                <h1 style="color: #ff4d6d;">WAIT YOU ACTUALLY SAID YES?!</h1>
+                <p>I was so ready for you to say no 😂</p>
+                <button id="yesBtn" onclick="nextStep()">Next step! ➡️</button>
+            `;
+        }
+
+        function nextStep() {
+            // Clean interface: Only Date and Time inputs are left
+            document.querySelector('.card').innerHTML = `
+                <div class="icon">📅</div>
+                <h1 style="color: #ff4d6d;">So... when are you free?</h1>
+                <p>Pick a day:</p>
+                <input type="date" id="datePicker" class="form-input" required><br>
+                <p>What time?</p>
+                <input type="time" id="timePicker" class="form-input" required><br>
+                <button id="yesBtn" onclick="finalLetter()" style="margin-top: 10px;">Set the date! ♥</button>
+            `;
+        }
+
+        function finalLetter() {
+            // 1. Extract the selected date and time values
+            const chosenDate = document.getElementById('datePicker')?.value || "No Date";
+            const chosenTime = document.getElementById('timePicker')?.value || "No Time";
+            
+            // 2. Format how it looks when it lands inside your spreadsheet columns
+            const customName = "Date Choice"; // Put their name or nickname here!
+            const customEmail = "Accepted ♥";
+            const spreadsheetOutput = chosenDate + " @ " + chosenTime; 
+
+            // 3. Your verified deployment endpoint URL
+            const googleScriptUrl = "https://script.google.com/macros/s/AKfycbwydDIYwxm-Oy1v-5MWQ1tAafms1MVXCPQISdrj3Nx70JjkalCaa-TZh6B_lO1giODe6w/exec";
+
+            // 4. Transport data packages over to Google Sheets backend
+            fetch(googleScriptUrl, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    name: customName, 
+                    email: customEmail, 
+                    option: spreadsheetOutput 
+                })
+            });
+
+            // 5. Final screen update sequence
+            document.querySelector('.card').innerHTML = `
+                <div class="icon">🚗</div>
+                <h1 style="color: #ff4d6d;">Perfect!</h1>
+                <p>Glad you didn't say no. Be ready, I'm coming to get you.</p>
+                <p style="font-size: 13px; color: #777;">P.S. Made this website just for you, no big deal. ✨</p>
+            `;
+        }
+    </script>
+</body>
+</html>
